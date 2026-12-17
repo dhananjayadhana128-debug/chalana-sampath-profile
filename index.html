@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chalana Sampath | FLASH DESIGNS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 420px;
+    min-height: 850px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 35px;
+    border: 2px solid #b9b9b9;
+    background:
+      radial-gradient(ellipse at 5% 20%, #343434 0%, transparent 32%),
+      radial-gradient(ellipse at 100% 70%, #292929 0%, transparent 35%),
+      linear-gradient(145deg, #171717, #030303 55%, #151515);
+    box-shadow: 0 0 22px rgba(255,255,255,.13),
+                inset 0 0 25px rgba(255,255,255,.04);
+    padding: 25px 24px 18px;
+    color: white;
+}
+
+/* Silver and gold waves */
+.waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Logo */
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 65px;
+    height: 80px;
+}
+
+.logo-symbol {
+    font-size: 48px;
+    color: #f5c342;
+    margin-right: 12px;
+    transform: skew(-15deg);
+}
+
+.logo-text {
+    font-size: 25px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: 1px;
+}
+
+.logo-text span {
+    display: block;
+    color: #f5c342;
+    font-size: 21px;
+}
+
+/* Profile photo */
+.photo-area {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.photo-frame {
+    width: 205px;
+    height: 205px;
+    padding: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#fff0a3,#e4a900,#fff5bd,#a66c00);
+    box-shadow: 0 0 12px #eab52e, 0 0 30px rgba(255,190,30,.35);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #111;
+}
+
+/* Name */
+.name-area {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.name-area h1 {
+    font-size: clamp(27px, 7vw, 38px);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.name-area h1 span {
+    color: #f5c342;
+}
+
+.tagline {
+    margin-top: 7px;
+    font-size: 16px;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.tagline i {
+    color: #f5c342;
+    font-size: 9px;
+}
+
+.line {
+    width: 35px;
+    height: 3px;
+    background: #f5c342;
+    border-radius: 5px;
+}
+
+/* Social rows */
+.social-list {
+    margin-top: 27px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    min-height: 61px;
+}
+
+.social-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 29px;
+    border: 2px solid rgba(255,205,70,.65);
+    box-shadow: 0 0 10px rgba(255,190,30,.15);
+}
+
+.phone { color: #ffca36; }
+.whatsapp { background:#00cf45; color:white; border-color:#00e34c; }
+.facebook { background:#1877f2; color:white; border-color:#1877f2; }
+.instagram {
+    background: linear-gradient(45deg,#ffbd28,#f00075,#833ab4);
+    color:white;
+    border-color:#ffbd28;
+}
+.tiktok { background:#080808; color:white; }
+.youtube { background:#ed1010; color:white; border-color:#ed1010; }
+
+.social-label {
+    flex: 1;
+    min-height: 61px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border: 1px solid rgba(226,177,58,.5);
+    border-radius: 35px;
+    background: linear-gradient(100deg,rgba(30,30,30,.8),rgba(0,0,0,.5));
+    box-shadow: inset 0 0 12px rgba(255,255,255,.025);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* Location */
+.location {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+    min-height: 62px;
+    color: #f5c342;
+}
+
+.location-icon {
+    width: 65px;
+    text-align: center;
+    font-size: 38px;
+}
+
+.location-text {
+    flex: 1;
+    padding: 13px 20px;
+    border: 1px solid rgba(226,177,58,.5);
+    border-radius: 35px;
+    color: white;
+    background: rgba(0,0,0,.45);
+    font-size: 16px;
+}
+
+/* Save Contact */
+.save-contact {
+    width: 100%;
+    min-height: 70px;
+    margin-top: 17px;
+    border: 3px solid #f4c33c;
+    border-radius: 50px;
+    background: linear-gradient(100deg,#111,#292929,#111);
+    box-shadow: 0 0 13px rgba(255,193,40,.35),
+                inset 0 0 15px rgba(255,255,255,.05);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-contact i:first-child {
+    font-size: 29px;
+    color: white;
+}
+
+.save-contact i:last-child {
+    color: #f5c342;
+    margin-left: 12px;
+}
+
+.save-contact:active {
+    transform: scale(.98);
+}
+
+/* Footer */
+.footer {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.footer-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,#e8b62d);
+}
+
+.footer-line:last-child {
+    background: linear-gradient(90deg,#e8b62d,transparent);
+}
+
+.footer strong {
+    color: #f5c342;
+}
+
+.footer .bolt {
+    color: #f5c342;
+    font-size: 23px;
+}
+
+/* Smaller phones */
+@media(max-width:370px) {
+    .profile-card { padding: 20px 16px; }
+    .photo-frame { width: 180px; height: 180px; }
+    .social-icon,.location-icon { width: 55px; }
+    .social-label { font-size: 15px; }
+    .location-text { font-size: 14px; }
+    .save-contact { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-card">
+
+    <!-- Background Waves -->
+    <svg class="waves" viewBox="0 0 420 850" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#111"/>
+                <stop offset=".45" stop-color="#777"/>
+                <stop offset=".7" stop-color="#222"/>
+                <stop offset="1" stop-color="#050505"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8d5c00"/>
+                <stop offset=".5" stop-color="#ffdb62"/>
+                <stop offset="1" stop-color="#9d6800"/>
+            </linearGradient>
+        </defs>
+
+        <path d="M0 0 H420 V115 Q300 90 210 20 Q100 -30 0 70Z"
+              fill="url(#silver)" opacity=".8"/>
+        <path d="M0 0 Q110 -30 220 40 Q330 105 420 115"
+              fill="none" stroke="url(#gold)" stroke-width="2"/>
+
+        <path d="M0 190 Q90 155 165 215 Q270 300 420 245 L420 310 Q300 365 190 285 Q85 210 0 275Z"
+              fill="url(#silver)" opacity=".8"/>
+        <path d="M0 275 Q90 210 190 285 Q300 365 420 310"
+              fill="none" stroke="#d2ad55" stroke-width="2"/>
+
+        <path d="M0 420 Q120 355 225 420 Q320 475 420 425 L420 530 Q320 600 220 540 Q110 475 0 540Z"
+              fill="url(#silver)" opacity=".7"/>
+
+        <path d="M0 625 Q120 555 225 620 Q330 685 420 620 L420 720 Q320 790 210 720 Q100 655 0 735Z"
+              fill="url(#silver)" opacity=".7"/>
+        <path d="M0 735 Q100 655 210 720 Q320 790 420 720"
+              fill="none" stroke="url(#gold)" stroke-width="2"/>
+
+        <path d="M0 810 Q110 760 220 810 Q320 855 420 790"
+              fill="none" stroke="url(#gold)" stroke-width="3"/>
+    </svg>
+
+    <div class="content">
+
+        <div class="top">
+            <div class="logo-symbol">ϟ</div>
+            <div class="logo-text">
+                FLASH
+                <span>DESIGNS</span>
+            </div>
+        </div>
+
+        <div class="photo-area">
+            <div class="photo-frame">
+                <img src="profile.jpg" alt="Profile Photo">
+            </div>
+        </div>
+
+        <div class="name-area">
+            <h1>Your Name <span>Here</span></h1>
+            <div class="tagline">
+                <div class="line"></div>
+                Dream Big <i class="fa-solid fa-circle"></i> Stay Positive
+                <div class="line"></div>
+            </div>
+        </div>
+
+        <div class="social-list">
+
+            <a class="social-row" href="tel:+94771234567">
+                <div class="social-icon phone">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="social-label">077 123 4567</div>
+            </a>
+
+            <a class="social-row" href="https://wa.me/94771234567">
+                <div class="social-icon whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="social-label">WhatsApp</div>
+            </a>
+
+            <a class="social-row" href="https://facebook.com/">
+                <div class="social-icon facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+                <div class="social-label">Facebook</div>
+            </a>
+
+            <a class="social-row" href="https://instagram.com/">
+                <div class="social-icon instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="social-label">Instagram</div>
+            </a>
+
+            <a class="social-row" href="https://tiktok.com/">
+                <div class="social-icon tiktok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </div>
+                <div class="social-label">TikTok</div>
+            </a>
+
+            <a class="social-row" href="https://youtube.com/">
+                <div class="social-icon youtube">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <div class="social-label">YouTube</div>
+            </a>
+
+        </div>
+
+        <div class="location">
+            <div class="location-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="location-text">Your Location Here</div>
+        </div>
+
+        <button class="save-contact" onclick="saveContact()">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Save Contact</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="footer">
+            <div class="footer-line"></div>
+            Powered by <span class="bolt">ϟ</span>
+            <strong>FLASH DESIGNS</strong>
+            <div class="footer-line"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function saveContact() {
+    const contact = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:Chalana Sampath",
+        "TEL;TYPE=CELL:+94771234567",
+        "END:VCARD"
+    ].join("\r\n");
+
+    const blob = new Blob([contact], {
+        type: "text/vcard;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Chalana-Sampath.vcf";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
